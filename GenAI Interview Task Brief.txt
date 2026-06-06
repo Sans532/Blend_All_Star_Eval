@@ -1,0 +1,76 @@
+GenAI Interview Task Brief
+This task is designed to simulate a simplified version of a real-world GenAI workflow. We do not expect a production-ready solution. The focus is on working with LLM outputs, structured extraction, evaluation thinking, and code quality. 
+
+Overview 
+You have been provided with a working GenAI pipeline that extracts structured information from unstructured text. 
+The pipeline uses an LLM API to extract the following information: 
+	•	person 
+	•	date 
+	•	action 
+The LLM also provides the following to explain its decision: 
+	•	confidence score 
+	•	rationale/explanation 
+Your task is to review the existing pipeline and implement reasonable evaluation metrics to assess how well the system performs. 
+
+Skills Demonstrated Through the Task 
+	•	Problem-solving abilities 
+	•	Python coding ability 
+	•	Understanding of GenAI systems and LLM behaviour 
+	•	Understanding how to evaluate non-deterministic LLM outputs
+	•	Ability to work with structured outputs and JSON 
+	•	Code clarity and maintainability 
+	•	Reasoning about failure cases and edge cases 
+
+Your Task 
+	•	Review the existing code and understand how the pipeline works 
+	•	Implement reasonable evaluation metrics 
+	•	Save any evaluation outputs to the results folder 
+	•	Be ready to explain your reasoning and design decisions 
+
+
+Potential Evaluation Areas 
+You may choose any reasonable evaluation approach. 
+A small number of well-implemented and well-explained evaluation methods is absolutely sufficient for this exercise.
+Examples include: 
+	•	Valid JSON rate 
+	•	Schema validation 
+	•	Field-level accuracy 
+	•	Partial/fuzzy matching 
+	•	Handling of missing values 
+	•	Consistency across repeated runs 
+	•	Groundedness 
+	•	Quality of rationale 
+	•	Failure type categorization 
+How many evaluation metrics, what you evaluate and how you implement them are up to you. 
+The focus of this task is to ensure that you correctly implement the metric and can explain why you chose that metric and that method of implementation. 
+
+Presentation Guidance 
+Please prepare a short slide presentation (e.g. PowerPoint or Google Slides), approximately 10 minutes long, to walk through your approach, evaluation methodology, and findings. 
+Present as if delivering to a client audience with a mix of technical and non-technical stakeholders. You should be ready to explain your decisions at different levels of detail, from high-level business rationale through to implementation specifics and technical trade-offs. 
+The presentation should focus not only on what you implemented, but also why you chose your evaluation approach, how you assessed model performance, and any limitations, assumptions, or opportunities for improvement that you identified. 
+
+
+Repository Structure 
+project/  │  ├── data/  │   └── Test_Data.csv  │  ├── results/  │  ├── requirements.txt 
+│  ├── README.md  │  ├── key_information_extractor.py   
+Expected Input Data 
+The dataset contains examples of unstructured business/project text along with expected extracted values. 
+	•	text 
+	•	expected_person 
+	•	expected_date 
+	•	expected_action 
+
+Current Pipeline Behaviour 
+	•	Loads the dataset 
+	•	Calls a Groq-hosted LLM 
+	•	Requests structured JSON output 
+	•	Parses and validates the output 
+	•	Saves results to the results folder 
+
+Final Notes 
+Ensure you read the README.md to see how to run the pipeline and how to access API keys. 
+This task is designed to simulate a lightweight simplified real-world GenAI workflow. The goal is not to build a perfect system, but to demonstrate engineering thinking, evaluation awareness, and practical understanding of LLM-based pipelines. 
+We are interested in your approach, reasoning, and decision-making as much as the final solution. Focus on implementing and explaining the evaluation methods you believe are most appropriate, rather than attempting to evaluate every aspect of the application. 
+Following your presentation, you will be asked to walk through your implementation and discuss your design decisions in a conversational format. 
+Most importantly, we encourage you to approach the task in a way that best demonstrates your skills, thinking, and experience. 
+

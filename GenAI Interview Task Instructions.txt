@@ -1,0 +1,39 @@
+GenAI Interview Task Instructions 
+Overview 
+Imagine you have recently joined a delivery team working on an internal GenAI solution.  
+The team has built an early-stage LLM pipeline that extracts structured information from unstructured business text. Before the solution can be used more widely, the team wants to better understand how reliable the outputs are. 
+You have been asked to review the existing pipeline and to assess the system’s performance. 
+The implementation is intentionally lightweight and simplified. The objective of this exercise is not to build a perfect production system, but to demonstrate practical GenAI evaluation thinking, coding ability and reasoning. 
+Your Task 
+Your task is to: 
+	•	Review the existing implementation 
+	•	Understand how the pipeline works 
+	•	Implement reasonable evaluation logic 
+	•	Generate outputs that help assess system behaviour and quality 
+	•	Present your findings and explain your thought processes 
+There is intentionally no single “correct” solution. 
+Presentation 
+Please prepare a short slide presentation (PowerPoint or Google Slides), approximately 10 minutes long, outlining your approach and findings. Present as if to a client audience with varying levels of technical expertise and be prepared to discuss your methodology and reasoning at both a high level and in technical detail. 
+We recommend covering: 
+	•	Your Approach 
+	•	Why you selected those approaches 
+	•	Assumptions you made 
+	•	Any limitations in your approach 
+	•	Findings 
+	•	What you would improve with more time 
+	•	How you would evolve the solution further 
+What We Are Looking For 
+There is no single right solution; we're interested in your reasoning as much as your results. We are most interested in: 
+	•	Practical problem solving 
+	•	Understanding of GenAI system behaviour 
+	•	Evaluation awareness 
+	•	Python coding ability 
+	•	Reasoning and communication 
+	•	The ability to justify decisions clearly 
+Deliverables 
+Please submit the following: 
+	•	Updated Python code containing your evaluation implementation 
+	•	Generated evaluation outputs saved to the results/ folder 
+	•	A presentation (approximately 10 minutes) shared along with the code
+
+Please consult the README.md and the GenAI Interview Task Guide for support. 
