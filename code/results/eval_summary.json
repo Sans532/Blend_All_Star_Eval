@@ -1,0 +1,14 @@
+{
+  "total_rows": 85,
+  "valid_json_rate": 1.0,
+  "schema_completeness_rate": 0.929,
+  "person_exact_accuracy": 0.776,
+  "date_exact_accuracy": 0.576,
+  "action_fuzzy_match_rate": 0.718,
+  "action_fuzzy_mean_score": 84.9,
+  "failure_type_counts": {
+    "partial_extraction": 50,
+    "none": 29,
+    "schema_error": 6
+  }
+}

@@ -23,7 +23,9 @@ from pathlib import Path
 
 import pandas as pd
 from groq import Groq
+from dotenv import load_dotenv
 
+load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
 # ---------------------------------------------------------------------
 # Configuration
@@ -266,7 +268,7 @@ def fuzzy_match(extracted, expected, threshold: int=80) -> tuple[float, bool]:
     return score, score >= threshold
 
 def schema_completeness(row) -> bool:
-    return all(normalise(row[f]) != "" for f in REQUIRED_FIELDS)
+    return all(normalise(row.get(f)) != "" for f in REQUIRED_FIELDS)
 
 def classify_failure(row) -> str:
     if not row["valid_json"]:
@@ -283,7 +285,7 @@ def classify_failure(row) -> str:
 df["schema_completeness"] = df.apply(schema_completeness, axis=1)
 df["person_exact_match"] = df.apply(lambda r: exact_match(r["person"], r["expected_person"]), axis=1)
 df["date_exact_match"] = df.apply(lambda r: exact_match(r["date"], r["expected_date"]), axis=1)
-df[["action_fuzzy_score", "action_fuzzy_pass"]] = df.apply(lambda r: pd.Series(fuzzy_match(r["action"], r["expected_action"])), axis=1)
+df[["action_fuzzy_score", "action_fuzzy_match"]] = df.apply(lambda r: pd.Series(fuzzy_match(r["action"], r["expected_action"])), axis=1)
 df["failure_type"] = df.apply(classify_failure, axis=1)
 
 #Summary
@@ -294,9 +296,9 @@ summary = {"total_rows": n,
            "schema_completeness_rate": round(df["schema_completeness"].sum()/n, 3),
            "person_exact_accuracy": round(df["person_exact_match"].sum()/n, 3),
            "date_exact_accuracy": round(df["date_exact_match"].sum()/n, 3),
-           "action_fuzzy_pass_rate": round(df["action_fuzzy_pass"].sum()/n, 3),
+           "action_fuzzy_match_rate": round(df["action_fuzzy_match"].sum()/n, 3),
            "action_fuzzy_mean_score": round(df["action_fuzzy_score"].mean(), 1),
-           "failure_type_counts": df["failure_type"].value_counts()}
+           "failure_type_counts": df["failure_type"].value_counts().to_dict()}
 
 print("\n ***** Summary of evaluation metrics: *****")
 for k, v in summary.items():
