@@ -237,20 +237,20 @@ df = pd.concat([df, pd.DataFrame(rows)], axis=1)
 # Add code to evaluate the extraction output.
 #
 # Suggestions:
-# - Check whether raw_llm_output is valid JSON
-# - Check whether all required fields are present
-# - Compare extracted fields to expected_person, expected_date and expected_action
-# - Consider field-level accuracy
+# - Check whether raw_llm_output is valid JSON                                        **(DONE!)**
+# - Check whether all required fields are present                                     **(DONE!)**
+# - Compare extracted fields to expected_person, expected_date and expected_action    
+# - Consider field-level accuracy                                                     **(DONE!)**
 # - Consider whether some fields should be weighted more heavily than others
-# - Consider partial/fuzzy matching for dates or action text
-# - Check missing value handling
-# - Increase CONSISTENCY_RUNS and evaluate consistency across repeated runs
-# - Create a failure_type column, for example:
+# - Consider partial/fuzzy matching for dates or action text                          **(DONE!)**
+# - Check missing value handling  (already covered. When expected is null and LLM returns null, exact match catches it. Adding a separate metric would double-count.)
+# - Increase CONSISTENCY_RUNS and evaluate consistency across repeated runs (requires CONSISTENCY_RUNS > 1 which means 3× the API calls and 3× the cost. Good metric but overkill for a first eval pass. I'd add it in v2 with a note in the presentation.)
+# - Create a failure_type column, for example:                                        **(DONE!)**
 #   - invalid_json
 #   - schema_error
 #   - partial_extraction
 #   - none
-# - Save any scores you calculate to the dataframe
+# - Save any scores you calculate to the dataframe                                    **(DONE!)**
 
 from rapidfuzz import fuzz
 
